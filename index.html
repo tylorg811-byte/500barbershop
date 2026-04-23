@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prestige House Barbers | Luxury Grooming Experience</title>
+  <meta name="description" content="Prestige House Barbers delivers premium cuts, fades, beard grooming, and a luxury grooming experience designed for men who value style and confidence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#090909;
+      --bg-soft:#111111;
+      --card:#141414;
+      --card-2:#181818;
+      --text:#f5f5f5;
+      --muted:#b9b9b9;
+      --line:rgba(255,255,255,0.08);
+      --gold:#c8a25d;
+      --gold-soft:rgba(200,162,93,0.14);
+      --shadow:0 20px 60px rgba(0,0,0,0.35);
+      --radius:28px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Manrope', sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    .container{
+      width:min(1200px, 92%);
+      margin:0 auto;
+    }
+
+    .section{
+      padding:110px 0;
+      position:relative;
+    }
+
+    .section-title{
+      font-family:'Playfair Display', serif;
+      font-size:clamp(2.3rem, 4vw, 4rem);
+      line-height:1.05;
+      text-align:center;
+      margin-bottom:16px;
+      letter-spacing:-0.5px;
+    }
+
+    .section-subtitle{
+      max-width:760px;
+      margin:0 auto 56px;
+      text-align:center;
+      color:var(--muted);
+      font-size:1.02rem;
+    }
+
+    .gold{
+      color:var(--gold);
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:15px 26px;
+      border-radius:999px;
+      font-weight:700;
+      transition:.25s ease;
+      border:1px solid transparent;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:var(--gold);
+      color:#111;
+      box-shadow:0 12px 30px rgba(200,162,93,0.25);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      background:#d5b06b;
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,0.04);
+      color:#fff;
+      border-color:rgba(255,255,255,0.14);
+      backdrop-filter:blur(10px);
+    }
+
+    .btn-secondary:hover{
+      border-color:var(--gold);
+      color:var(--gold);
+    }
+
+    header{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:1000;
+      background:rgba(9,9,9,0.65);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav{
+      min-height:82px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .logo{
+      font-family:'Playfair Display', serif;
+      font-weight:700;
+      font-size:1.55rem;
+      letter-spacing:0.4px;
+      white-space:nowrap;
+    }
+
+    .logo span{
+      color:var(--gold);
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:28px;
+    }
+
+    .nav-links a{
+      color:#e8e8e8;
+      font-size:.96rem;
+      transition:.2s ease;
+    }
+
+    .nav-links a:hover{
+      color:var(--gold);
+    }
+
+    .hero{
+      min-height:100vh;
+      position:relative;
+      display:flex;
+      align-items:center;
+      padding-top:120px;
+      background:
+        linear-gradient(rgba(0,0,0,0.52), rgba(0,0,0,0.75)),
+        url('https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(200,162,93,0.18), transparent 30%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,0.05), transparent 28%);
+      pointer-events:none;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:34px;
+      align-items:end;
+      position:relative;
+      z-index:1;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 15px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.04);
+      color:#dfdfdf;
+      font-size:.82rem;
+      margin-bottom:24px;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--gold);
+      box-shadow:0 0 0 6px rgba(200,162,93,0.14);
+    }
+
+    .hero h1{
+      font-family:'Playfair Display', serif;
+      font-size:clamp(3.1rem, 7vw, 6.2rem);
+      line-height:.97;
+      letter-spacing:-1.3px;
+      margin-bottom:18px;
+      max-width:780px;
+    }
+
+    .hero p{
+      max-width:610px;
+      color:#d0d0d0;
+      font-size:1.06rem;
+      margin-bottom:34px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:40px;
+    }
+
+    .hero-metrics{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:16px;
+      max-width:760px;
+    }
+
+    .metric{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:22px;
+      padding:18px 20px;
+      backdrop-filter:blur(10px);
+    }
+
+    .metric strong{
+      display:block;
+      font-size:1.2rem;
+      margin-bottom:4px;
+    }
+
+    .metric span{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      border:1px solid rgba(255,255,255,0.09);
+      border-radius:30px;
+      padding:26px;
+      backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+      max-width:430px;
+      justify-self:end;
+    }
+
+    .hero-card h3{
+      font-family:'Playfair Display', serif;
+      font-size:1.7rem;
+      margin-bottom:14px;
+    }
+
+    .hero-card p{
+      color:var(--muted);
+      margin-bottom:20px;
+      font-size:.97rem;
+    }
+
+    .hero-list{
+      display:grid;
+      gap:14px;
+      margin-bottom:22px;
+    }
+
+    .hero-list div{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      color:#dbdbdb;
+      font-size:.96rem;
+    }
+
+    .hero-list span{
+      flex-shrink:0;
+      width:26px;
+      height:26px;
+      border-radius:50%;
+      background:var(--gold-soft);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--gold);
+      font-weight:800;
+      font-size:.9rem;
+    }
+
+    .floating-badge{
+      position:absolute;
+      right:20px;
+      bottom:20px;
+      background:#0e0e0e;
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      padding:14px 18px;
+      box-shadow:var(--shadow);
+    }
+
+    .floating-badge strong{
+      display:block;
+      color:var(--gold);
+      font-size:1.2rem;
+    }
+
+    .floating-badge span{
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:34px;
+      align-items:center;
+    }
+
+    .about-image{
+      position:relative;
+    }
+
+    .about-image img{
+      border-radius:32px;
+      min-height:600px;
+      object-fit:cover;
+      box-shadow:var(--shadow);
+    }
+
+    .about-panel{
+      background:linear-gradient(180deg, var(--card-2), var(--card));
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:40px;
+      box-shadow:var(--shadow);
+    }
+
+    .about-panel h3{
+      font-family:'Playfair Display', serif;
+      font-size:2.2rem;
+      line-height:1.1;
+      margin-bottom:16px;
+    }
+
+    .about-panel p{
+      color:var(--muted);
+      margin-bottom:16px;
+    }
+
+    .feature-grid{
+      display:grid;
+      gap:16px;
+      margin-top:24px;
+    }
+
+    .feature{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      padding:16px 18px;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.05);
+      border-radius:18px;
+    }
+
+    .feature-icon{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:var(--gold-soft);
+      color:var(--gold);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+      font-weight:800;
+    }
+
+    .feature b{
+      display:block;
+      margin-bottom:2px;
+    }
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:22px;
+      margin-bottom:26px;
+    }
+
+    .service-card{
+      background:linear-gradient(180deg, var(--card-2), #101010);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:30px;
+      transition:.25s ease;
+      box-shadow:var(--shadow);
+    }
+
+    .service-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(200,162,93,0.38);
+    }
+
+    .service-card .label{
+      display:inline-block;
+      padding:7px 12px;
+      border-radius:999px;
+      background:var(--gold-soft);
+      color:var(--gold);
+      font-size:.8rem;
+      font-weight:700;
+      margin-bottom:16px;
+    }
+
+    .service-card h3{
+      font-size:1.28rem;
+      margin-bottom:10px;
+    }
+
+    .service-card p{
+      color:var(--muted);
+      margin-bottom:18px;
+      min-height:72px;
+    }
+
+    .service-card .price{
+      font-size:1.15rem;
+      color:var(--gold);
+      font-weight:800;
+    }
+
+    .signature-row{
+      margin-top:10px;
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .mini-tag{
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      color:#dadada;
+      font-size:.85rem;
+    }
+
+    .packages{
+      margin-top:30px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:22px;
+    }
+
+    .package{
+      background:#111;
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:28px;
+    }
+
+    .package h4{
+      font-size:1.18rem;
+      margin-bottom:8px;
+    }
+
+    .package p{
+      color:var(--muted);
+      margin-bottom:16px;
+    }
+
+    .package ul{
+      list-style:none;
+      display:grid;
+      gap:12px;
+    }
+
+    .package li{
+      color:#d8d8d8;
+      position:relative;
+      padding-left:22px;
+    }
+
+    .package li::before{
+      content:"•";
+      position:absolute;
+      left:0;
+      top:0;
+      color:var(--gold);
+      font-size:1.2rem;
+      line-height:1;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr;
+      gap:18px;
+    }
+
+    .gallery-item{
+      position:relative;
+      overflow:hidden;
+      border-radius:28px;
+      border:1px solid var(--line);
+      min-height:320px;
+      box-shadow:var(--shadow);
+    }
+
+    .gallery-item.large{
+      min-height:660px;
+    }
+
+    .gallery-item img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.35s ease;
+    }
+
+    .gallery-item:hover img{
+      transform:scale(1.04);
+    }
+
+    .gallery-overlay{
+      position:absolute;
+      inset:auto 0 0 0;
+      padding:20px;
+      background:linear-gradient(180deg, transparent, rgba(0,0,0,0.75));
+      color:#fff;
+    }
+
+    .testimonial-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+
+    .testimonial{
+      background:linear-gradient(180deg, var(--card-2), #101010);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .stars{
+      color:var(--gold);
+      letter-spacing:2px;
+      margin-bottom:14px;
+      font-size:.95rem;
+    }
+
+    .testimonial p{
+      color:#d3d3d3;
+      margin-bottom:16px;
+    }
+
+    .testimonial strong{
+      color:#fff;
+    }
+
+    .split-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+    }
+
+    .panel{
+      background:linear-gradient(180deg, var(--card-2), #101010);
+      border:1px solid var(--line);
+      border-radius:30px;
+      padding:34px;
+      box-shadow:var(--shadow);
+    }
+
+    .panel h3{
+      font-family:'Playfair Display', serif;
+      font-size:1.9rem;
+      margin-bottom:18px;
+    }
+
+    .hours{
+      display:grid;
+      gap:14px;
+    }
+
+    .hours-row{
+      display:flex;
+      justify-content:space-between;
+      padding-bottom:10px;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      color:#d7d7d7;
+    }
+
+    .contact-lines{
+      display:grid;
+      gap:14px;
+      margin-bottom:24px;
+      color:#d7d7d7;
+    }
+
+    .contact-lines strong{
+      color:#fff;
+    }
+
+    .faq-grid{
+      display:grid;
+      gap:18px;
+      max-width:950px;
+      margin:0 auto;
+    }
+
+    .faq-item{
+      background:linear-gradient(180deg, var(--card-2), #101010);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:24px 26px;
+      box-shadow:var(--shadow);
+    }
+
+    .faq-item h4{
+      font-size:1.05rem;
+      margin-bottom:10px;
+      color:#fff;
+    }
+
+    .faq-item p{
+      color:var(--muted);
+    }
+
+    .cta{
+      padding:110px 0 90px;
+    }
+
+    .cta-box{
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at top right, rgba(200,162,93,0.18), transparent 30%),
+        linear-gradient(135deg, #171717, #0f0f0f);
+      border:1px solid rgba(200,162,93,0.2);
+      border-radius:34px;
+      padding:60px 34px;
+      text-align:center;
+      box-shadow:var(--shadow);
+    }
+
+    .cta-box::before{
+      content:"";
+      position:absolute;
+      width:280px;
+      height:280px;
+      border-radius:50%;
+      background:rgba(200,162,93,0.08);
+      top:-120px;
+      right:-100px;
+      filter:blur(10px);
+    }
+
+    .cta-box h2{
+      position:relative;
+      z-index:1;
+      font-family:'Playfair Display', serif;
+      font-size:clamp(2.3rem,4vw,4rem);
+      line-height:1.05;
+      margin-bottom:14px;
+    }
+
+    .cta-box p{
+      position:relative;
+      z-index:1;
+      max-width:760px;
+      margin:0 auto 28px;
+      color:#d2d2d2;
+    }
+
+    footer{
+      padding:28px 0 36px;
+      text-align:center;
+      color:#9c9c9c;
+      border-top:1px solid rgba(255,255,255,0.06);
+      font-size:.95rem;
+    }
+
+    @media (max-width:1100px){
+      .hero-grid,
+      .about-grid,
+      .split-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-card{
+        justify-self:start;
+        max-width:100%;
+      }
+
+      .services-grid,
+      .testimonial-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .gallery-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .gallery-item.large{
+        min-height:420px;
+        grid-column:span 2;
+      }
+    }
+
+    @media (max-width:780px){
+      .nav-links{
+        display:none;
+      }
+
+      .hero-metrics,
+      .services-grid,
+      .packages,
+      .testimonial-grid,
+      .gallery-grid{
+        grid-template-columns:1fr;
+      }
+
+      .gallery-item.large{
+        grid-column:auto;
+        min-height:320px;
+      }
+
+      .hero-buttons{
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .section{
+        padding:82px 0;
+      }
+
+      .about-panel,
+      .service-card,
+      .package,
+      .testimonial,
+      .panel,
+      .faq-item,
+      .cta-box,
+      .hero-card{
+        padding:24px;
+      }
+
+      .about-image img{
+        min-height:340px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Prestige <span>House</span></a>
+
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Book</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-secondary">Reserve Your Chair</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Luxury Grooming Experience</div>
+          <h1>Sharp Looks. <span class="gold">Premium Presence.</span> Built for Men Who Care How They Show Up.</h1>
+          <p>
+            Prestige House Barbers is a high-end grooming destination offering precision cuts, detailed fades, beard sculpting, and an elevated customer experience from the moment you walk in.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">Book Appointment</a>
+            <a href="#services" class="btn btn-secondary">Explore Services</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>700+</strong>
+              <span>Premium appointments served</span>
+            </div>
+            <div class="metric">
+              <strong>5-Star</strong>
+              <span>Client experience focus</span>
+            </div>
+            <div class="metric">
+              <strong>Luxury</strong>
+              <span>Barber brand positioning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>What makes this the <span class="gold">$500 version</span></h3>
+          <p>
+            This sample is designed to show clients what a more custom, elevated barber brand can look like online.
+          </p>
+
+          <div class="hero-list">
+            <div><span>✓</span> Multi-section premium layout</div>
+            <div><span>✓</span> Luxury branding and stronger visuals</div>
+            <div><span>✓</span> Service tiers, gallery, reviews, FAQ</div>
+            <div><span>✓</span> More trust-building and better conversion flow</div>
+          </div>
+
+          <a href="#contact" class="btn btn-primary">Start With This Style</a>
+
+          <div class="floating-badge">
+            <strong>Premium</strong>
+            <span>Top-tier sample build</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">A Barber Brand That Feels <span class="gold">Established</span></h2>
+      <p class="section-subtitle">
+        This version is meant for clients who want more than a basic page. It feels custom, high-end, and built to make the business look like a serious brand.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=80" alt="Luxury barber cutting hair">
+        </div>
+
+        <div class="about-panel">
+          <h3>Where style, confidence, and consistency come together</h3>
+          <p>
+            Prestige House Barbers is positioned as a modern luxury barbershop for clients who expect sharp results, polished service, and an environment that matches the quality of the cut.
+          </p>
+          <p>
+            This is the kind of website that instantly makes a business look more premium, more trustworthy, and more worth booking.
+          </p>
+
+          <div class="feature-grid">
+            <div class="feature">
+              <div class="feature-icon">01</div>
+              <div>
+                <b>Higher-end first impression</b>
+                More visual depth, stronger typography, and better content flow.
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature-icon">02</div>
+              <div>
+                <b>More trust-building sections</b>
+                Gallery, testimonials, FAQ, and featured services help clients feel confident.
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature-icon">03</div>
+              <div>
+                <b>Better booking flow</b>
+                Stronger calls to action throughout the page to help drive conversions.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="section-title">Premium Grooming Services</h2>
+      <p class="section-subtitle">
+        A more premium site should also present services in a more elevated, polished way.
+      </p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="label">Signature</div>
+          <h3>Executive Cut</h3>
+          <p>Precision haircut with tailored styling, premium finish, and a polished result built around your look.</p>
+          <div class="price">$40</div>
+          <div class="signature-row">
+            <div class="mini-tag">45 min</div>
+            <div class="mini-tag">Consult included</div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="label">Most Popular</div>
+          <h3>Fade + Beard Detail</h3>
+          <p>Sharp fade work paired with detailed beard shaping for a clean, complete, modern finish.</p>
+          <div class="price">$60</div>
+          <div class="signature-row">
+            <div class="mini-tag">60 min</div>
+            <div class="mini-tag">Premium finish</div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="label">Luxury</div>
+          <h3>Full Grooming Experience</h3>
+          <p>Haircut, beard detail, hot towel treatment, and full refinement for clients who want the full experience.</p>
+          <div class="price">$85</div>
+          <div class="signature-row">
+            <div class="mini-tag">75 min</div>
+            <div class="mini-tag">Top-tier service</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="packages">
+        <div class="package">
+          <h4>Why this feels more premium</h4>
+          <p>This section goes beyond basic pricing and positions the barber as offering a full experience.</p>
+          <ul>
+            <li>More refined service descriptions</li>
+            <li>Visual service cards with hierarchy</li>
+            <li>Stronger perceived value</li>
+          </ul>
+        </div>
+
+        <div class="package">
+          <h4>Good fit for clients who want</h4>
+          <p>This top-tier look is ideal for a barber or shop trying to elevate the brand image.</p>
+          <ul>
+            <li>A more luxury or exclusive feel</li>
+            <li>Better first impressions online</li>
+            <li>Higher-end positioning and stronger bookings</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="container">
+      <h2 class="section-title">Work That Speaks for Itself</h2>
+      <p class="section-subtitle">
+        A premium site should show strong visuals so clients can instantly trust the quality of the work.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item large">
+          <img src="https://images.unsplash.com/photo-1512690459411-b0fd1c86b8a8?auto=format&fit=crop&w=1200&q=80" alt="Premium haircut example">
+          <div class="gallery-overlay">Precision finish with clean detail work</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?auto=format&fit=crop&w=900&q=80" alt="Clean fade example">
+          <div class="gallery-overlay">Sharp fade</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?auto=format&fit=crop&w=900&q=80" alt="Barber style example">
+          <div class="gallery-overlay">Refined styling</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="container">
+      <h2 class="section-title">Client Experience Matters</h2>
+      <p class="section-subtitle">
+        Testimonials are one of the biggest differences between a basic site and a stronger, more trust-building brand site.
+      </p>
+
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>
+            Easily one of the best barber experiences I’ve had. The cut was sharp, the service felt premium, and the whole brand feels next level.
+          </p>
+          <strong>— Marcus J.</strong>
+        </div>
+
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>
+            Clean atmosphere, consistent results, and attention to detail every single time. This is where I send anyone who wants a real cut.
+          </p>
+          <strong>— Andre T.</strong>
+        </div>
+
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>
+            From booking to walking out, everything feels polished. This site reflects exactly the kind of experience they deliver in person.
+          </p>
+          <strong>— Chris L.</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Hours, Contact & Booking</h2>
+      <p class="section-subtitle">
+        The goal here is to make it easy for clients to trust the business and take action immediately.
+      </p>
+
+      <div class="split-grid">
+        <div class="panel">
+          <h3>Shop Hours</h3>
+          <div class="hours">
+            <div class="hours-row"><span>Monday</span><span>9:00 AM – 6:00 PM</span></div>
+            <div class="hours-row"><span>Tuesday</span><span>9:00 AM – 6:00 PM</span></div>
+            <div class="hours-row"><span>Wednesday</span><span>9:00 AM – 6:00 PM</span></div>
+            <div class="hours-row"><span>Thursday</span><span>9:00 AM – 7:00 PM</span></div>
+            <div class="hours-row"><span>Friday</span><span>9:00 AM – 7:00 PM</span></div>
+            <div class="hours-row"><span>Saturday</span><span>10:00 AM – 5:00 PM</span></div>
+            <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Reserve Your Appointment</h3>
+          <div class="contact-lines">
+            <div><strong>Phone:</strong> (555) 987-2211</div>
+            <div><strong>Email:</strong> hello@prestigehousebarbers.com</div>
+            <div><strong>Address:</strong> 480 Main Street, Tampa, FL</div>
+          </div>
+          <p style="color:var(--muted); margin-bottom:22px;">
+            This booking button can connect to Booksy, Square Appointments, Fresha, Vagaro, Calendly, or another preferred system.
+          </p>
+          <a href="#" class="btn btn-primary">Book Premium Appointment</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">
+        FAQ is another section that helps a business feel more complete, professional, and established.
+      </p>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Do I need to book ahead?</h4>
+          <p>Appointments are recommended to guarantee your time slot, especially on Fridays and Saturdays.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>What booking platforms can this connect to?</h4>
+          <p>This sample can be connected to common booking platforms like Booksy, Fresha, Vagaro, Square Appointments, or a custom form.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>What makes this different from a basic barber site?</h4>
+          <p>This version adds stronger branding, more trust-building content, more visual depth, and a better flow designed to help convert visitors into paying clients.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>Can this style be customized for a real barber client?</h4>
+          <p>Yes — colors, photos, services, logos, contact details, testimonials, and booking setup can all be replaced for a real business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="cta-box">
+        <h2>For barbers ready to look like a <span class="gold">real premium brand</span></h2>
+        <p>
+          This sample shows the difference between a simple starter site and a more custom, polished experience that helps position the business at a higher level.
+        </p>
+        <a href="#contact" class="btn btn-primary">Use This Style For My Shop</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 Prestige House Barbers. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
